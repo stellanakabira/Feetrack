@@ -4,12 +4,8 @@ School fees management system for MaryHill Nursery and Primary School (Uganda).
 UVTEB Diploma in Software Engineering project.
 
 ## Files
-- `index.html` - the web version of FeeTrack (HTML, CSS, JavaScript), hosted on Firebase Hosting
-- `firebase.json` - Firebase Hosting settings
-- `feetrack_python.zip` - the Python + Flask + SQLite version (runs on a computer with Python)
-
-## Deploy to Firebase
-```
-firebase login
-firebase deploy --only hosting --project YOUR_PROJECT_ID
-```
+- `index.html` - FeeTrack web app (HTML, CSS, JavaScript) using Firebase Authentication and Cloud Firestore
+- `firebase-config.js` - your Firebase web app settings (edit this file)
+- `firestore.rules` - database security rules (paste into Firebase console > Firestore > Rules)
+- `firebase.json` - Firebase Hosting settings (for later)
+- `feetrack_python.zip` - earlier Python + Flask + SQLite version

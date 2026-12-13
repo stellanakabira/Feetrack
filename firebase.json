@@ -1,6 +1,6 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "*.zip", "*.md"]
+    "ignore": ["firestore.rules", "firebase.json", "**/.*", "**/node_modules/**", "*.zip", "*.md"]
   }
 }
