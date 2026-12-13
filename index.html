@@ -2,27 +2,49 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>FeeTrack</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#f3f5f9;--fg:#222;--card:#fff;--pri:#1d3b6e;--line:#d5d9e2;--bad:#a62b2b;--ok:#dff3e0;--er:#f8d9d9;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#14181f;--fg:#e6e9ef;--card:#1e242e;--line:#394150;--bad:#ff8a8a;--ok:#1f3a24;--er:#4a2323;color-scheme:dark}}
-[hidden]{display:none!important}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--fg)}
-header{background:var(--pri);color:#fff;padding:10px 14px}h1{font-size:17px;margin:0}
-nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}nav button{background:#ffffff26;font-size:13px;padding:6px 9px}nav button.on{background:#fff;color:var(--pri)}
-main{padding:14px;max-width:1000px;margin:auto}
-.c{background:var(--card);padding:12px;border-radius:6px;margin-bottom:12px;border:1px solid var(--line)}
-.g{display:flex;gap:10px;flex-wrap:wrap}.g .c{flex:1;min-width:140px}.big{font-size:21px;font-weight:bold}
-.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:5px 7px;font-size:13px;text-align:left}th{background:var(--bg)}.n{text-align:right}
-input,select,textarea{padding:7px;font-size:14px;margin:3px 0;max-width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:4px}
-label{display:block;margin-top:8px;font-weight:bold;font-size:13px}
-button{background:var(--pri);color:#fff;border:0;border-radius:4px;padding:8px 12px;font-size:14px;cursor:pointer}button.d{background:#a62b2b}
-.m{padding:9px;border-radius:4px;margin-bottom:10px}.m.ok{background:var(--ok)}.m.er{background:var(--er)}
-.ow{color:var(--bad);font-weight:bold}.v{opacity:.5;text-decoration:line-through}
-@media print{header,.np{display:none}}
+:root{--bg:#F2F5FA;--card:#fff;--fg:#141A24;--mut:#434B59;--pri:#1D3B6E;--onpri:#fff;--pc:#D8E2FF;--opc:#0D2F62;--line:#CBD3E1;--lo:#F7F9FC;--bad:#BA1A1A;--badc:#FFDAD6;--okc:#D1F2E1;--okt:#0B462B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11141B;--card:#1A1E28;--fg:#E6EAF2;--mut:#B8C1D1;--pri:#ADC6FF;--onpri:#0D2F62;--pc:#1D3B6E;--opc:#E2EBFF;--line:#363E50;--lo:#1E232E;--bad:#FFB4AB;--badc:#7A0D0D;--okc:#0F4D30;--okt:#C8F7DF;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11141B;--card:#1A1E28;--fg:#E6EAF2;--mut:#B8C1D1;--pri:#ADC6FF;--onpri:#0D2F62;--pc:#1D3B6E;--opc:#E2EBFF;--line:#363E50;--lo:#1E232E;--bad:#FFB4AB;--badc:#7A0D0D;--okc:#0F4D30;--okt:#C8F7DF;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/20px 'Instrument Sans',Arial,sans-serif;background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%}
+h1,h2,h3,.big,.brand b{font-family:'Red Hat Text','Instrument Sans',Arial,sans-serif}
+h1{font-size:24px;line-height:32px;margin:0 0 14px;letter-spacing:-.25px}h2{font-size:20px;margin:0 0 6px}h3{font-size:16px;margin:0 0 10px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.bar{max-width:1000px;margin:auto;height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand b{display:block;font-size:16px;line-height:20px}.brand small{display:block;font-size:12px;color:var(--mut);white-space:nowrap}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--pri);color:var(--onpri);display:flex;align-items:center;justify-content:center;flex:none}
+.tr{display:flex;align-items:center;gap:8px}
+.badge{background:var(--okc);color:var(--okt);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.ic{width:44px;height:44px;padding:0;background:none;color:var(--fg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.dn{display:none;gap:2px}.dn button{background:none;color:var(--mut);padding:8px 12px;min-height:40px;font-size:14px}.dn button.on{background:var(--pc);color:var(--opc)}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+.bn button{flex:1;background:none;color:var(--mut);border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:11px;font-weight:600;min-height:56px}.bn button.on{color:var(--pri)}.bn button.on svg{background:var(--pc);border-radius:99px;padding:2px;width:44px;height:26px}
+main{max-width:1000px;margin:auto;padding:18px 16px 96px}
+@media (min-width:768px){.dn{display:flex}.bn{display:none}main{padding:24px 24px 32px}}
+.c{background:var(--card);padding:16px;border-radius:12px;margin-bottom:14px;border:1px solid var(--line);box-shadow:0 1px 2px #0000000d}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.g .c{margin:0}
+.kl{color:var(--mut);font-weight:600;font-size:13px}.big{font-size:22px;line-height:30px;font-weight:700;margin-top:4px}
+.sc{overflow-x:auto;border-radius:10px}table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;font-size:13px;text-align:left}th{background:var(--lo);color:var(--mut);font-weight:600;white-space:nowrap}.n{text-align:right}
+input,select,textarea{padding:10px 12px;font:inherit;font-size:15px;min-height:44px;margin:4px 0;max-width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+label{display:block;margin-top:10px;font-weight:600;font-size:13px;color:var(--mut)}
+button{background:var(--pri);color:var(--onpri);border:0;border-radius:10px;padding:10px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}button.d{background:var(--badc);color:var(--bad);min-height:36px;padding:6px 10px}
+p.np>button{background:var(--pc);color:var(--opc)}
+.m{padding:12px 14px;border-radius:10px;margin-bottom:14px;font-weight:500}.m.ok{background:var(--okc);color:var(--okt)}.m.er{background:var(--badc);color:var(--bad)}
+.ow{color:var(--bad);font-weight:700}.v{opacity:.5;text-decoration:line-through}
+.mn button{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:10px;background:var(--card);color:var(--fg);border:1px solid var(--line);text-align:left;padding:14px 16px}
+#login{max-width:400px;margin:40px auto;padding:16px;text-align:center}#login .logo{width:56px;height:56px;margin:0 auto 12px}#login button{width:100%}
+@media print{.top,.bn,.np{display:none}main{padding:0}.c{box-shadow:none}}
 </style></head><body>
-<div id="login" hidden style="max-width:380px;margin:30px auto;padding:14px"><div class="c"><h2>FeeTrack</h2><p>MaryHill Nursery &amp; Primary School</p>
+<div id="login" hidden><div class="c"><div class="logo" id="lg"></div><h2>FeeTrack</h2><p>MaryHill Nursery &amp; Primary School</p>
 <p id="lm" class="ow"></p><p><button onclick="login()">Sign in with Google</button></p></div></div>
-<div id="shell" hidden><header><h1>FeeTrack &ndash; MaryHill Nursery &amp; Primary School</h1><nav id="nav"></nav><div id="ct" style="font-size:12px;margin-top:6px"></div></header>
-<main><div id="msg"></div><div id="app"></div></main></div>
+<div id="shell" hidden><header class="top"><div class="bar"><div class="brand"><span class="logo" id="lg2"></span><div><b>FeeTrack</b><small>MaryHill N&amp;P School</small></div></div><nav id="nav" class="dn"></nav>
+<div class="tr"><span id="ct" class="badge"></span><button class="ic" onclick="theme()" aria-label="Dark or light mode" id="tg"></button></div></div></header>
+<main><div id="msg"></div><h1 id="pt"></h1><div id="app"></div></main><nav id="bn" class="bn"></nav></div>
 <script src="firebase-config.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -46,10 +68,16 @@ function listen(){const er=e=>msg('Database error: '+e.code+' (check Firestore r
  w('terms',a=>D.terms=a.sort((x,y)=>x.label<y.label?1:-1));w('fees',a=>{D.fees={};a.forEach(x=>D.fees[x.id]=x.amounts||{})});
  w('pupils',a=>D.pupils=a.sort((x,y)=>x.name<y.name?-1:1));w('payments',a=>D.pay=a.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0))}
 const V={};
+const I={d:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>',p:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',u:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',b:'<svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>',m:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',t:'<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>'};
+$('lg').innerHTML=$('lg2').innerHTML=I.s;$('tg').innerHTML=I.t;
+try{const t=localStorage.getItem('ft_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+const theme=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('ft_theme',r.dataset.theme)}catch(e){}};
 V.dash=()=>{const c=D.cur;if(!c)return'<div class="c">No current term yet. Open <b>Setup</b> and add a term.</div>';let ex=0,ow=0,n=0;
  D.pupils.filter(p=>p.on).forEach(p=>{const b=bal(p,c);if(b.fee==null)return;ex+=b.fee;if(b.b>0){ow+=b.b;n++}});
  const col=D.pay.filter(x=>!x.v&&x.term==c).reduce((s,x)=>s+x.amt,0),td=D.pay.filter(x=>!x.v&&x.date==today()).reduce((s,x)=>s+x.amt,0);
- return`<div class="g">${[['Collected today',td],['Collected this term',col],['Expected',ex],['Outstanding',ow],['Pupils owing',n]].map(a=>`<div class="c">${a[0]}<div class="big">${a[0]=='Pupils owing'?a[1]:M(a[1])}</div></div>`).join('')}</div>`};
+ const rc=D.pay.filter(x=>!x.v).slice(-5).reverse().map(x=>{const p=D.pupils.find(q=>q.adm==x.pid)||{};return`<tr><td>${x.date}</td><td>${E(p.name)}</td><td class="n">${M(x.amt)}</td><td>${E(x.meth)}</td></tr>`});
+ return`<div class="g">${[['Collected today',td],['Collected this term',col],['Expected',ex],['Outstanding',ow],['Pupils owing',n]].map(a=>`<div class="c"><span class="kl">${a[0]}</span><div class="big ${a[0]=='Outstanding'||a[0]=='Pupils owing'?'ow':''}">${a[0]=='Pupils owing'?a[1]:'UGX '+M(a[1])}</div></div>`).join('')}</div><div class="c"><h3>Recent payments</h3>${tbl(['Date','Pupil','Amount','Method'],rc)}</div>`};
+V.more=()=>`<div class="mn">${[['rep','Reports'],['search','Search payments'],['setup','Setup']].map(a=>`<button onclick="nav('${a[0]}')">${a[1]}<span>&rsaquo;</span></button>`).join('')}<button onclick="out()">Log out<span>&rsaquo;</span></button></div>`;
 V.pay=()=>`<div class="c"><h3>Record a payment</h3><label>Pupil (type name or admission number)</label><input id="p_pu" list="pl" style="width:100%;max-width:420px" autocomplete="off">
 <datalist id="pl">${D.pupils.filter(p=>p.on).map(p=>`<option value="${E(p.adm+' - '+p.name+' ('+p.cls+')')}">`).join('')}</datalist>
 <label>Term</label><select id="p_t">${terms(D.cur)}</select><label>Amount paid</label><input id="p_a" type="number" min="1" step="1">
@@ -105,8 +133,10 @@ async function imp(){const rows=[];$('csv').value.split(/\r?\n/).forEach(l=>{con
  await b.commit();msg(n+' pupil record(s) imported or updated.')}catch(e){msg('Import failed: '+e.code,'er')}}
 function fl(){const t=$('f_t').value;if(!t)return;$('fr').innerHTML=classes().map(c=>`<label>${E(c)}</label><input type="number" min="0" class="fi" data-c="${E(c)}" value="${(D.fees[t]||{})[c]??''}">`).join('')+'<p><button onclick="saveFees()">Save fees</button></p>'}
 function saveFees(){const t=$('f_t').value,am={};document.querySelectorAll('.fi').forEach(i=>{if(i.value!=='')am[i.dataset.c]=parseInt(i.value)});sd(['fees',t],{amounts:am});msg('Fee structure saved.')}
-function go(t){tab=t;$('nav').innerHTML=[['dash','Dashboard'],['pay','Record payment'],['pupils','Pupils'],['bal','Balances'],['rep','Reports'],['search','Search'],['setup','Setup']].map(a=>`<button class="${a[0]==tab?'on':''}" onclick="nav('${a[0]}')">${a[1]}</button>`).join('')+'<button onclick="out()">Log out</button>';
- $('ct').textContent='Current term: '+(D.cur?TL(D.cur):'not set');$('app').innerHTML=V[t]();({pupils:()=>sel==null&&pl(),bal:bl,rep:rl,search:sl,setup:fl})[t]?.()}
+function go(t){tab=t;const T=[['dash','Dashboard',I.d],['pay','Pay',I.p],['pupils','Pupils',I.u],['bal','Balances',I.b]],X=[['rep','Reports'],['search','Search'],['setup','Setup']],PT={dash:'Dashboard',pay:'Record payment',pupils:'Pupils',bal:'Balances',rep:'Reports',search:'Search payments',setup:'Setup',more:'More'},on=k=>k==tab?'on':'';
+ $('nav').innerHTML=[...T,...X].map(a=>`<button class="${on(a[0])}" onclick="nav('${a[0]}')">${a[1]}</button>`).join('')+'<button onclick="out()">Log out</button>';
+ $('bn').innerHTML=T.map(a=>`<button class="${on(a[0])}" onclick="nav('${a[0]}')">${a[2]}<span>${a[1]}</span></button>`).join('')+`<button class="${['more','rep','search','setup'].includes(tab)?'on':''}" onclick="nav('more')">${I.m}<span>More</span></button>`;
+ $('ct').textContent=D.cur?TL(D.cur):'No term set';$('pt').textContent=PT[t]||'';$('app').innerHTML=V[t]();({pupils:()=>sel==null&&pl(),bal:bl,rep:rl,search:sl,setup:fl})[t]?.()}
 const nav=t=>{msg('');sel=null;go(t)},selP=i=>{sel=i;go('pupils')},out=()=>signOut(auth),login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('lm').textContent='Login failed: '+e.code);
-Object.assign(window,{nav,go,selP,savePay,addPupil,pl,voidP,bl,rl,sl,addTerm,mkCur,addM,readF,imp,fl,saveFees,out,login});
+Object.assign(window,{theme,nav,go,selP,savePay,addPupil,pl,voidP,bl,rl,sl,addTerm,mkCur,addM,readF,imp,fl,saveFees,out,login});
 </script></body></html>
