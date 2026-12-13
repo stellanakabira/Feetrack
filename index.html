@@ -20,13 +20,13 @@ button{background:var(--pri);color:#fff;border:0;border-radius:4px;padding:8px 1
 @media print{header,.np{display:none}}
 </style></head><body>
 <div id="login" hidden style="max-width:380px;margin:30px auto;padding:14px"><div class="c"><h2>FeeTrack</h2><p>MaryHill Nursery &amp; Primary School</p>
-<p id="lm" class="ow"></p><label>Email</label><input id="l_e" type="email" style="width:100%"><label>Password</label><input id="l_p" type="password" style="width:100%"><p><button onclick="login()">Log in</button></p></div></div>
+<p id="lm" class="ow"></p><p><button onclick="login()">Sign in with Google</button></p></div></div>
 <div id="shell" hidden><header><h1>FeeTrack &ndash; MaryHill Nursery &amp; Primary School</h1><nav id="nav"></nav><div id="ct" style="font-size:12px;margin-top:6px"></div></header>
 <main><div id="msg"></div><div id="app"></div></main></div>
 <script src="firebase-config.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,updateDoc,writeBatch,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const C=window.FEETRACK_CONFIG,$=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const M=n=>Math.round(n||0).toLocaleString('en-US'),pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>fmt(new Date());
@@ -107,6 +107,6 @@ function fl(){const t=$('f_t').value;if(!t)return;$('fr').innerHTML=classes().ma
 function saveFees(){const t=$('f_t').value,am={};document.querySelectorAll('.fi').forEach(i=>{if(i.value!=='')am[i.dataset.c]=parseInt(i.value)});sd(['fees',t],{amounts:am});msg('Fee structure saved.')}
 function go(t){tab=t;$('nav').innerHTML=[['dash','Dashboard'],['pay','Record payment'],['pupils','Pupils'],['bal','Balances'],['rep','Reports'],['search','Search'],['setup','Setup']].map(a=>`<button class="${a[0]==tab?'on':''}" onclick="nav('${a[0]}')">${a[1]}</button>`).join('')+'<button onclick="out()">Log out</button>';
  $('ct').textContent='Current term: '+(D.cur?TL(D.cur):'not set');$('app').innerHTML=V[t]();({pupils:()=>sel==null&&pl(),bal:bl,rep:rl,search:sl,setup:fl})[t]?.()}
-const nav=t=>{msg('');sel=null;go(t)},selP=i=>{sel=i;go('pupils')},out=()=>signOut(auth),login=()=>signInWithEmailAndPassword(auth,$('l_e').value.trim(),$('l_p').value).catch(e=>$('lm').textContent='Login failed: '+e.code);
+const nav=t=>{msg('');sel=null;go(t)},selP=i=>{sel=i;go('pupils')},out=()=>signOut(auth),login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('lm').textContent='Login failed: '+e.code);
 Object.assign(window,{nav,go,selP,savePay,addPupil,pl,voidP,bl,rl,sl,addTerm,mkCur,addM,readF,imp,fl,saveFees,out,login});
 </script></body></html>
