@@ -33,6 +33,7 @@ input,select,textarea{padding:10px 12px;font:inherit;font-size:15px;min-height:4
 input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
 label{display:block;margin-top:10px;font-weight:600;font-size:13px;color:var(--mut)}
 button{background:var(--pri);color:var(--onpri);border:0;border-radius:10px;padding:10px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}button.d{background:var(--badc);color:var(--bad);min-height:36px;padding:6px 10px}
+button.pk{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1px solid var(--line);margin:4px 0}
 p.np>button{background:var(--pc);color:var(--opc)}
 .m{padding:12px 14px;border-radius:10px;margin-bottom:14px;font-weight:500}.m.ok{background:var(--okc);color:var(--okt)}.m.er{background:var(--badc);color:var(--bad)}
 .ow{color:var(--bad);font-weight:700}.v{opacity:.5;text-decoration:line-through}
@@ -61,7 +62,7 @@ function bal(p,t){const fee=(D.fees[t]||{})[p.cls],paid=D.pay.filter(x=>!x.v&&x.
 if(!C||!C.apiKey||C.apiKey.startsWith('PASTE')){$('login').hidden=false;$('lm').textContent='Firebase is not set up yet. Edit firebase-config.js with your Firebase settings.'}
 else{const app=initializeApp(C);auth=getAuth(app);db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
  onAuthStateChanged(auth,u=>{U.forEach(f=>f());U=[];if(u){$('login').hidden=true;$('shell').hidden=false;listen();go(tab)}else{$('shell').hidden=true;$('login').hidden=false}})}
-function ref(){clearTimeout(rt);rt=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;go(tab)},150)}
+function ref(){clearTimeout(rt);rt=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if(tab=='pay'&&($('p_pu')||{}).value)return;go(tab)},150)}
 function listen(){const er=e=>msg('Database error: '+e.code+' (check Firestore rules and your login email)','er');
  const w=(c,f)=>U.push(onSnapshot(collection(db,c),s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));ref()},er));
  U.push(onSnapshot(doc(db,'settings','main'),s=>{const x=s.data()||{};D.cur=x.cur||null;D.methods=x.methods||D.methods;ref()},er));
@@ -78,12 +79,14 @@ V.dash=()=>{const c=D.cur;if(!c)return'<div class="c">No current term yet. Open 
  const rc=D.pay.filter(x=>!x.v).slice(-5).reverse().map(x=>{const p=D.pupils.find(q=>q.adm==x.pid)||{};return`<tr><td>${x.date}</td><td>${E(p.name)}</td><td class="n">${M(x.amt)}</td><td>${E(x.meth)}</td></tr>`});
  return`<div class="g">${[['Collected today',td],['Collected this term',col],['Expected',ex],['Outstanding',ow],['Pupils owing',n]].map(a=>`<div class="c"><span class="kl">${a[0]}</span><div class="big ${a[0]=='Outstanding'||a[0]=='Pupils owing'?'ow':''}">${a[0]=='Pupils owing'?a[1]:'UGX '+M(a[1])}</div></div>`).join('')}</div><div class="c"><h3>Recent payments</h3>${tbl(['Date','Pupil','Amount','Method'],rc)}</div>`};
 V.more=()=>`<div class="mn">${[['rep','Reports'],['search','Search payments'],['setup','Setup']].map(a=>`<button onclick="nav('${a[0]}')">${a[1]}<span>&rsaquo;</span></button>`).join('')}<button onclick="out()">Log out<span>&rsaquo;</span></button></div>`;
-V.pay=()=>`<div class="c"><h3>Record a payment</h3><label>Pupil (type name or admission number)</label><input id="p_pu" list="pl" style="width:100%;max-width:420px" autocomplete="off">
-<datalist id="pl">${D.pupils.filter(p=>p.on).map(p=>`<option value="${E(p.adm+' - '+p.name+' ('+p.cls+')')}">`).join('')}</datalist>
+V.pay=()=>`<div class="c"><h3>Record a payment</h3><label>Pupil (type name or admission number, then tap the pupil)</label><input id="p_pu" oninput="pf()" onfocus="pf()" style="width:100%;max-width:420px" autocomplete="off"><input type="hidden" id="p_id"><div id="p_ls" style="max-width:420px"></div>
 <label>Term</label><select id="p_t">${terms(D.cur)}</select><label>Amount paid</label><input id="p_a" type="number" min="1" step="1">
 <label>Payment date</label><input id="p_d" type="date" value="${today()}" max="${today()}"><label>Method</label><select id="p_m">${D.methods.map(m=>`<option>${E(m)}</option>`).join('')}</select>
 <label>Receipt number (from the handwritten receipt)</label><input id="p_r"><label>Transaction reference (optional)</label><input id="p_f"><p><button onclick="savePay()">Save payment</button></p></div>`;
-function savePay(){const adm=$('p_pu').value.split(' - ')[0].trim(),p=D.pupils.find(x=>x.adm==adm&&x.on),t=$('p_t').value,a=parseInt($('p_a').value),d=$('p_d').value,r=$('p_r').value.trim();
+function pf(){const q=$('p_pu').value.toLowerCase().trim();$('p_id').value='';const a=D.pupils.filter(p=>p.on&&(p.adm+' '+p.name+' '+p.cls).toLowerCase().includes(q)).slice(0,8);
+ $('p_ls').innerHTML=!D.pupils.length?'<div class="m er">No pupils registered yet. Register a pupil first in the Pupils tab.</div>':a.map(p=>`<button type="button" class="pk" onclick="pk(${D.pupils.indexOf(p)})">${E(p.adm)} - ${E(p.name)} (${E(p.cls)})</button>`).join('')||'<div class="m er">No pupil found.</div>'}
+function pk(i){const p=D.pupils[i];$('p_pu').value=p.adm+' - '+p.name+' ('+p.cls+')';$('p_id').value=p.adm;$('p_ls').innerHTML=`<div class="m ok">Selected: ${E(p.name)}, class ${E(p.cls)}</div>`}
+function savePay(){const adm=($('p_id').value||$('p_pu').value.split(' - ')[0]).trim(),p=D.pupils.find(x=>x.adm==adm&&x.on),t=$('p_t').value,a=parseInt($('p_a').value),d=$('p_d').value,r=$('p_r').value.trim();
  if(!p)return msg('Pupil not found. Pick one from the suggestion list.','er');if(!(a>0))return msg('Amount must be a whole number above zero.','er');
  if(!d||d>today())return msg('Enter a valid date, not in the future.','er');if(!r)return msg('Enter the receipt number.','er');
  if(D.pay.some(x=>x.rec==r))return msg('That receipt number is already recorded.','er');if((D.fees[t]||{})[p.cls]==null)return msg('No fee is set for this class in the chosen term (see Setup).','er');
@@ -138,5 +141,5 @@ function go(t){tab=t;const T=[['dash','Dashboard',I.d],['pay','Pay',I.p],['pupil
  $('bn').innerHTML=T.map(a=>`<button class="${on(a[0])}" onclick="nav('${a[0]}')">${a[2]}<span>${a[1]}</span></button>`).join('')+`<button class="${['more','rep','search','setup'].includes(tab)?'on':''}" onclick="nav('more')">${I.m}<span>More</span></button>`;
  $('ct').textContent=D.cur?TL(D.cur):'No term set';$('pt').textContent=PT[t]||'';$('app').innerHTML=V[t]();({pupils:()=>sel==null&&pl(),bal:bl,rep:rl,search:sl,setup:fl})[t]?.()}
 const nav=t=>{msg('');sel=null;go(t)},selP=i=>{sel=i;go('pupils')},out=()=>signOut(auth),login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('lm').textContent='Login failed: '+e.code);
-Object.assign(window,{theme,nav,go,selP,savePay,addPupil,pl,voidP,bl,rl,sl,addTerm,mkCur,addM,readF,imp,fl,saveFees,out,login});
+Object.assign(window,{pf,pk,theme,nav,go,selP,savePay,addPupil,pl,voidP,bl,rl,sl,addTerm,mkCur,addM,readF,imp,fl,saveFees,out,login});
 </script></body></html>
