@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FeeTrack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#F2F5FA;--card:#fff;--fg:#141A24;--mut:#434B59;--pri:#1D3B6E;--onpri:#fff;--pc:#D8E2FF;--opc:#0D2F62;--line:#CBD3E1;--lo:#F7F9FC;--bad:#BA1A1A;--badc:#FFDAD6;--okc:#D1F2E1;--okt:#0B462B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11141B;--card:#1A1E28;--fg:#E6EAF2;--mut:#B8C1D1;--pri:#ADC6FF;--onpri:#0D2F62;--pc:#1D3B6E;--opc:#E2EBFF;--line:#363E50;--lo:#1E232E;--bad:#FFB4AB;--badc:#7A0D0D;--okc:#0F4D30;--okt:#C8F7DF;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11141B;--card:#1A1E28;--fg:#E6EAF2;--mut:#B8C1D1;--pri:#ADC6FF;--onpri:#0D2F62;--pc:#1D3B6E;--opc:#E2EBFF;--line:#363E50;--lo:#1E232E;--bad:#FFB4AB;--badc:#7A0D0D;--okc:#0F4D30;--okt:#C8F7DF;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/20px 'Instrument Sans',Arial,sans-serif;background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%}
+h1,h2,h3,.big,.brand b{font-family:'Red Hat Text','Instrument Sans',Arial,sans-serif}
+h1{font-size:24px;line-height:32px;margin:0 0 14px;letter-spacing:-.25px}h2{font-size:20px;margin:0 0 6px}h3{font-size:16px;margin:0 0 10px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.bar{max-width:1000px;margin:auto;height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand b{display:block;font-size:16px;line-height:20px}.brand small{display:block;font-size:12px;color:var(--mut);white-space:nowrap}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--pri);color:var(--onpri);display:flex;align-items:center;justify-content:center;flex:none}
+.tr{display:flex;align-items:center;gap:8px}
+.badge{background:var(--okc);color:var(--okt);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.ic{width:44px;height:44px;padding:0;background:none;color:var(--fg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.dn{display:none;gap:2px}.dn button{background:none;color:var(--mut);padding:8px 12px;min-height:40px;font-size:14px}.dn button.on{background:var(--pc);color:var(--opc)}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+.bn button{flex:1;background:none;color:var(--mut);border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:11px;font-weight:600;min-height:56px}.bn button.on{color:var(--pri)}.bn button.on svg{background:var(--pc);border-radius:99px;padding:2px;width:44px;height:26px}
+main{max-width:1000px;margin:auto;padding:18px 16px 96px}
+@media (min-width:768px){.dn{display:flex}.bn{display:none}main{padding:24px 24px 32px}}
+.c{background:var(--card);padding:16px;border-radius:12px;margin-bottom:14px;border:1px solid var(--line);box-shadow:0 1px 2px #0000000d}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.g .c{margin:0}
+.kl{color:var(--mut);font-weight:600;font-size:13px}.big{font-size:22px;line-height:30px;font-weight:700;margin-top:4px}
+.sc{overflow-x:auto;border-radius:10px}table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;font-size:13px;text-align:left}th{background:var(--lo);color:var(--mut);font-weight:600;white-space:nowrap}.n{text-align:right}
+input,select,textarea{padding:10px 12px;font:inherit;font-size:15px;min-height:44px;margin:4px 0;max-width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+label{display:block;margin-top:10px;font-weight:600;font-size:13px;color:var(--mut)}
+button{background:var(--pri);color:var(--onpri);border:0;border-radius:10px;padding:10px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}button.d{background:var(--badc);color:var(--bad);min-height:36px;padding:6px 10px}
+button.pk{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1px solid var(--line);margin:4px 0}
+p.np>button{background:var(--pc);color:var(--opc)}
+.m{padding:12px 14px;border-radius:10px;margin-bottom:14px;font-weight:500}.m.ok{background:var(--okc);color:var(--okt)}.m.er{background:var(--badc);color:var(--bad)}
+.ow{color:var(--bad);font-weight:700}.v{opacity:.5;text-decoration:line-through}
+.mn button{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:10px;background:var(--card);color:var(--fg);border:1px solid var(--line);text-align:left;padding:14px 16px}
+#login{max-width:400px;margin:40px auto;padding:16px;text-align:center}#login .logo{width:56px;height:56px;margin:0 auto 12px}#login button{width:100%}
+@media print{.top,.bn,.np{display:none}main{padding:0}.c{box-shadow:none}}
+</style></head><body>
+<div id="login" hidden><div class="c"><div class="logo" id="lg"></div><h2>FeeTrack</h2><p>MaryHill Nursery &amp; Primary School</p>
+<p id="lm" class="ow"></p><p><button onclick="login()">Sign in with Google</button></p></div></div>
+<div id="shell" hidden><header class="top"><div class="bar"><div class="brand"><span class="logo" id="lg2"></span><div><b>FeeTrack</b><small>MaryHill N&amp;P School</small></div></div><nav id="nav" class="dn"></nav>
+<div class="tr"><span id="ct" class="badge"></span><button class="ic" onclick="theme()" aria-label="Dark or light mode" id="tg"></button></div></div></header>
+<main><div id="msg"></div><h1 id="pt"></h1><div id="app"></div></main><nav id="bn" class="bn"></nav></div>
+<script src="firebase-config.js"></script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,updateDoc,writeBatch,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const C=window.FEETRACK_CONFIG,$=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M=n=>Math.round(n||0).toLocaleString('en-US'),pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>fmt(new Date());
+let D={terms:[],cur:null,methods:['Cash','Mobile Money','Bank'],fees:{},pupils:[],pay:[]},tab='dash',sel=null,db,auth,U=[],rt;
+const TL=id=>(D.terms.find(t=>t.id==id)||{}).label||'',classes=()=>[...new Set(D.pupils.map(p=>p.cls))].sort();
+const terms=s=>D.terms.map(t=>`<option value="${t.id}" ${t.id==s?'selected':''}>${E(t.label)}</option>`).join('');
+const tbl=(h,r)=>`<div class="sc"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')||`<tr><td colspan="${h.length}">Nothing found.</td></tr>`}</table></div>`;
+function msg(t,c='ok'){$('msg').innerHTML=t?`<div class="m ${c}">${E(t)}</div>`:''}
+function bal(p,t){const fee=(D.fees[t]||{})[p.cls],paid=D.pay.filter(x=>!x.v&&x.pid==p.adm&&x.term==t).reduce((s,x)=>s+x.amt,0);return{fee,paid,b:fee==null?null:fee-paid}}
+if(!C||!C.apiKey||C.apiKey.startsWith('PASTE')){$('login').hidden=false;$('lm').textContent='Firebase is not set up yet. Edit firebase-config.js with your Firebase settings.'}
+else{const app=initializeApp(C);auth=getAuth(app);db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+ onAuthStateChanged(auth,u=>{U.forEach(f=>f());U=[];if(u){$('login').hidden=true;$('shell').hidden=false;listen();go(tab)}else{$('shell').hidden=true;$('login').hidden=false}})}
+function ref(){clearTimeout(rt);rt=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if(tab=='pay'&&($('p_pu')||{}).value)return;go(tab)},150)}
+function listen(){const er=e=>msg('Database error: '+e.code+' (check Firestore rules and your login email)','er');
+ const w=(c,f)=>U.push(onSnapshot(collection(db,c),s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));ref()},er));
+ U.push(onSnapshot(doc(db,'settings','main'),s=>{const x=s.data()||{};D.cur=x.cur||null;D.methods=x.methods||D.methods;ref()},er));
+ w('terms',a=>D.terms=a.sort((x,y)=>x.label<y.label?1:-1));w('fees',a=>{D.fees={};a.forEach(x=>D.fees[x.id]=x.amounts||{})});
+ w('pupils',a=>D.pupils=a.sort((x,y)=>x.name<y.name?-1:1));w('payments',a=>D.pay=a.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0))}
+const V={};
+const I={d:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>',p:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',u:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',b:'<svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>',m:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',t:'<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>'};
+$('lg').innerHTML=$('lg2').innerHTML=I.s;$('tg').innerHTML=I.t;
+try{const t=localStorage.getItem('ft_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+const theme=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('ft_theme',r.dataset.theme)}catch(e){}};
+V.dash=()=>{const c=D.cur;if(!c)return'<div class="c">No current term yet. Open <b>Setup</b> and add a term.</div>';let ex=0,ow=0,n=0;
+ D.pupils.filter(p=>p.on).forEach(p=>{const b=bal(p,c);if(b.fee==null)return;ex+=b.fee;if(b.b>0){ow+=b.b;n++}});
+ const col=D.pay.filter(x=>!x.v&&x.term==c).reduce((s,x)=>s+x.amt,0),td=D.pay.filter(x=>!x.v&&x.date==today()).reduce((s,x)=>s+x.amt,0);
+ const rc=D.pay.filter(x=>!x.v).slice(-5).reverse().map(x=>{const p=D.pupils.find(q=>q.adm==x.pid)||{};return`<tr><td>${x.date}</td><td>${E(p.name)}</td><td class="n">${M(x.amt)}</td><td>${E(x.meth)}</td></tr>`});
+ return`<div class="g">${[['Collected today',td],['Collected this term',col],['Expected',ex],['Outstanding',ow],['Pupils owing',n]].map(a=>`<div class="c"><span class="kl">${a[0]}</span><div class="big ${a[0]=='Outstanding'||a[0]=='Pupils owing'?'ow':''}">${a[0]=='Pupils owing'?a[1]:'UGX '+M(a[1])}</div></div>`).join('')}</div><div class="c"><h3>Recent payments</h3>${tbl(['Date','Pupil','Amount','Method'],rc)}</div>`};
+V.more=()=>`<div class="mn">${[['rep','Reports'],['search','Search payments'],['setup','Setup']].map(a=>`<button onclick="nav('${a[0]}')">${a[1]}<span>&rsaquo;</span></button>`).join('')}<button onclick="out()">Log out<span>&rsaquo;</span></button></div>`;
+V.pay=()=>`<div class="c"><h3>Record a payment</h3><label>Pupil (type name or admission number, then tap the pupil)</label><input id="p_pu" oninput="pf()" onfocus="pf()" style="width:100%;max-width:420px" autocomplete="off"><input type="hidden" id="p_id"><div id="p_ls" style="max-width:420px"></div>
+<label>Term</label><select id="p_t">${terms(D.cur)}</select><label>Amount paid</label><input id="p_a" type="number" min="1" step="1">
+<label>Payment date</label><input id="p_d" type="date" value="${today()}" max="${today()}"><label>Method</label><select id="p_m">${D.methods.map(m=>`<option>${E(m)}</option>`).join('')}</select>
+<label>Receipt number (from the handwritten receipt)</label><input id="p_r"><label>Transaction reference (optional)</label><input id="p_f"><p><button onclick="savePay()">Save payment</button></p></div>`;
+function pf(){const q=$('p_pu').value.toLowerCase().trim();$('p_id').value='';const a=D.pupils.filter(p=>p.on&&(p.adm+' '+p.name+' '+p.cls).toLowerCase().includes(q)).slice(0,8);
+ $('p_ls').innerHTML=!D.pupils.length?'<div class="m er">No pupils registered yet. Register a pupil first in the Pupils tab.</div>':a.map(p=>`<button type="button" class="pk" onclick="pk(${D.pupils.indexOf(p)})">${E(p.adm)} - ${E(p.name)} (${E(p.cls)})</button>`).join('')||'<div class="m er">No pupil found.</div>'}
+function pk(i){const p=D.pupils[i];$('p_pu').value=p.adm+' - '+p.name+' ('+p.cls+')';$('p_id').value=p.adm;$('p_ls').innerHTML=`<div class="m ok">Selected: ${E(p.name)}, class ${E(p.cls)}</div>`}
+function savePay(){const adm=($('p_id').value||$('p_pu').value.split(' - ')[0]).trim(),p=D.pupils.find(x=>x.adm==adm&&x.on),t=$('p_t').value,a=parseInt($('p_a').value),d=$('p_d').value,r=$('p_r').value.trim();
+ if(!p)return msg('Pupil not found. Pick one from the suggestion list.','er');if(!(a>0))return msg('Amount must be a whole number above zero.','er');
+ if(!d||d>today())return msg('Enter a valid date, not in the future.','er');if(!r)return msg('Enter the receipt number.','er');
+ if(D.pay.some(x=>x.rec==r))return msg('That receipt number is already recorded.','er');if((D.fees[t]||{})[p.cls]==null)return msg('No fee is set for this class in the chosen term (see Setup).','er');
+ const b=bal(p,t).b-a;setDoc(doc(db,'payments',encodeURIComponent(r)),{pid:p.adm,term:t,amt:a,date:d,meth:$('p_m').value,rec:r,ref:$('p_f').value.trim(),v:0,by:auth.currentUser.email,ts:serverTimestamp()}).catch(e=>msg('Could not save the payment: '+e.code,'er'));
+ sel=D.pupils.indexOf(p);go('pupils');msg('Payment saved. New balance: '+M(b)+(b<0?' (overpaid)':''),b<0?'er':'ok')}
+V.pupils=()=>{if(sel!=null){const p=D.pupils[sel];if(!p){sel=null;return V.pupils()}
+ const sm=Object.keys(D.fees).filter(t=>D.fees[t][p.cls]!=null).map(t=>{const b=bal(p,t);return`<tr><td>${E(TL(t))}</td><td class="n">${M(b.fee)}</td><td class="n">${M(b.paid)}</td><td class="n ${b.b>0?'ow':''}">${M(b.b)}</td></tr>`});
+ const py=D.pay.filter(x=>x.pid==p.adm).reverse().map(x=>`<tr class="${x.v?'v':''}"><td>${x.date}</td><td>${E(TL(x.term))}</td><td class="n">${M(x.amt)}</td><td>${E(x.meth)}</td><td>${E(x.rec)}</td><td>${E(x.ref)}</td><td class="np">${x.v?'Cancelled: '+E(x.why):`<input id="w${x.id}" placeholder="Reason" style="width:90px"><button class="d" onclick="voidP('${x.id}')">Cancel</button>`}</td></tr>`);
+ return`<p class="np"><button onclick="nav('pupils')">&larr; All pupils</button> <button onclick="print()">Print</button></p><div class="c"><h3>${E(p.name)}</h3>Admission no. ${E(p.adm)} &middot; Class ${E(p.cls)}</div>
+ <div class="c"><h3>Balance by term</h3>${tbl(['Term','Fees','Paid','Balance'],sm)}</div><div class="c"><h3>Payment history</h3>${tbl(['Date','Term','Amount','Method','Receipt','Reference',''],py)}</div>`}
+ return`<div class="c np"><h3>Register a new pupil</h3><label>Admission number</label><input id="n_a"><label>Full name</label><input id="n_n" style="width:100%;max-width:420px"><label>Class</label><input id="n_c" list="cl" placeholder="e.g. P.3" autocomplete="off"><datalist id="cl">${classes().map(c=>`<option value="${E(c)}">`).join('')}</datalist><p><button onclick="addPupil()">Register pupil</button></p></div><div class="c"><label>Search pupil</label><input id="q" oninput="pl()" placeholder="name, admission no. or class"></div><div id="pr"></div>`};
+function addPupil(){const a=$('n_a').value.trim(),nm=$('n_n').value.trim().replace(/\s+/g,' '),cr=$('n_c').value.trim().replace(/\s+/g,' ');
+ if(!a||!nm||!cr)return msg('Enter the admission number, full name and class.','er');
+ if(a.includes('/'))return msg('The admission number cannot contain a slash (/).','er');
+ if(D.pupils.some(p=>String(p.adm).toLowerCase()==a.toLowerCase()))return msg('That admission number is already registered.','er');
+ const c=classes().find(x=>x.toLowerCase()==cr.toLowerCase())||cr;
+ setDoc(doc(db,'pupils',encodeURIComponent(a)),{adm:a,name:nm,cls:c,on:1}).then(()=>{msg(nm+' registered in class '+c+'.'+((D.cur&&(D.fees[D.cur]||{})[c]==null)?' Note: no fee is set for this class yet (see Setup > Fee structure).':''));['n_a','n_n','n_c'].forEach(i=>{const e=$(i);if(e)e.value=''})}).catch(e=>msg('Could not register the pupil: '+e.code,'er'))}
+function pl(){const q=$('q').value.toLowerCase();$('pr').innerHTML=tbl(['Adm.','Name','Class',''],D.pupils.map((p,i)=>[p,i]).filter(([p])=>!q||(p.adm+p.name+p.cls).toLowerCase().includes(q)).slice(0,100).map(([p,i])=>`<tr><td>${E(p.adm)}</td><td>${E(p.name)}</td><td>${E(p.cls)}</td><td><button onclick="selP(${i})">History</button></td></tr>`))}
+function voidP(id){const w=$('w'+id).value.trim();if(!w)return msg('Give a reason for cancelling.','er');updateDoc(doc(db,'payments',id),{v:1,why:w}).catch(e=>msg('Could not cancel: '+e.code,'er'));msg('Payment cancelled. It stays in the history but is no longer counted.')}
+V.bal=()=>`<div class="c np"><label>Term</label><select id="b_t" onchange="bl()">${terms(D.cur)}</select> <label>Class</label><select id="b_c" onchange="bl()"><option value="">All classes</option>${classes().map(c=>`<option>${E(c)}</option>`).join('')}</select> <button onclick="print()">Print</button></div><div id="br"></div>`;
+function bl(){const t=$('b_t').value,c=$('b_c').value,r=D.pupils.filter(p=>p.on&&(!c||p.cls==c)).map(p=>({p,...bal(p,t)})).filter(x=>x.b>0).sort((a,b)=>b.b-a.b);
+ $('br').innerHTML=`<p><b>${r.length}</b> pupil(s) owe <b>${M(r.reduce((s,x)=>s+x.b,0))}</b> in total.</p>`+tbl(['#','Adm.','Name','Class','Fees','Paid','Balance'],r.map((x,i)=>`<tr><td>${i+1}</td><td>${E(x.p.adm)}</td><td>${E(x.p.name)}</td><td>${E(x.p.cls)}</td><td class="n">${M(x.fee)}</td><td class="n">${M(x.paid)}</td><td class="n ow">${M(x.b)}</td></tr>`))}
+V.rep=()=>`<div class="c np"><label>Report</label><select id="r_y" onchange="rl()"><option value="d">Daily</option><option value="w">Weekly (Mon&ndash;Sun)</option><option value="t">Termly</option></select>
+<label>Date (daily, or any day in the week)</label><input id="r_d" type="date" value="${today()}" onchange="rl()"><label>Term (termly)</label><select id="r_t" onchange="rl()">${terms(D.cur)}</select> <button onclick="print()">Print</button></div><div id="rr"></div>`;
+function rl(){const y=$('r_y').value,d=$('r_d').value,t=$('r_t').value;let f,ti;
+ if(y=='d'){f=x=>x.date==d;ti='Daily report: '+d}else if(y=='w'){const a=new Date(d+'T00:00:00');a.setDate(a.getDate()-(a.getDay()+6)%7);const b=new Date(a);b.setDate(b.getDate()+6);const s=fmt(a),e=fmt(b);f=x=>x.date>=s&&x.date<=e;ti='Weekly report: '+s+' to '+e}else{f=x=>x.term==t;ti='Termly report: '+TL(t)}
+ const r=D.pay.filter(x=>!x.v&&f(x)),bm={};r.forEach(x=>bm[x.meth]=(bm[x.meth]||0)+x.amt);
+ let h=`<div class="c"><h3>${E(ti)}</h3><p>Total collected: <span class="big">${M(r.reduce((s,x)=>s+x.amt,0))}</span> from ${r.length} payment(s)</p>${tbl(['Method','Amount'],Object.entries(bm).map(([k,v])=>`<tr><td>${E(k)}</td><td class="n">${M(v)}</td></tr>`))}</div>`;
+ if(y=='t'){const bc={};D.pupils.filter(p=>p.on).forEach(p=>{const b=bal(p,t);if(b.fee==null)return;const c=bc[p.cls]=bc[p.cls]||[0,0,0];c[0]++;c[1]+=b.fee;c[2]+=b.paid});
+  h+=`<div class="c"><h3>Summary by class</h3>${tbl(['Class','Pupils','Expected','Paid','Balance'],Object.entries(bc).map(([k,c])=>`<tr><td>${E(k)}</td><td class="n">${c[0]}</td><td class="n">${M(c[1])}</td><td class="n">${M(c[2])}</td><td class="n">${M(c[1]-c[2])}</td></tr>`))}</div>`}
+ $('rr').innerHTML=h+tbl(['Date','Receipt','Pupil','Method','Amount'],r.map(x=>{const p=D.pupils.find(q=>q.adm==x.pid)||{};return`<tr><td>${x.date}</td><td>${E(x.rec)}</td><td>${E(p.name)} (${E(x.pid)})</td><td>${E(x.meth)}</td><td class="n">${M(x.amt)}</td></tr>`}))}
+V.search=()=>`<div class="c"><label>Name, admission no., receipt no. or reference</label><input id="s_q" oninput="sl()"> <label>From</label><input id="s_f" type="date" onchange="sl()"> <label>To</label><input id="s_t" type="date" onchange="sl()"></div><div id="sr"></div>`;
+function sl(){const q=$('s_q').value.toLowerCase(),f=$('s_f').value,t=$('s_t').value,pu=x=>D.pupils.find(z=>z.adm==x.pid)||{};
+ $('sr').innerHTML=tbl(['Date','Pupil','Term','Amount','Method','Receipt','Reference'],D.pay.slice().reverse().filter(x=>(!q||(x.pid+pu(x).name+x.rec+x.ref).toLowerCase().includes(q))&&(!f||x.date>=f)&&(!t||x.date<=t)).slice(0,200).map(x=>`<tr class="${x.v?'v':''}"><td>${x.date}</td><td>${E(pu(x).name)} (${E(x.pid)})</td><td>${E(TL(x.term))}</td><td class="n">${M(x.amt)}</td><td>${E(x.meth)}</td><td>${E(x.rec)}</td><td>${E(x.ref)}</td></tr>`))}
+V.setup=()=>`<div class="c"><h3>1. Terms</h3><p>${D.terms.map(t=>E(t.label)+(t.id==D.cur?' <b>(current)</b>':` <a href="#setup" onclick="mkCur('${t.id}')">make current</a>`)).join(' &middot; ')||'No terms yet.'}</p>
+<input id="t_l" placeholder="e.g. 2026 Term 1"> <button onclick="addTerm()">Add term</button></div>
+<div class="c"><h3>2. Payment methods</h3><p>${D.methods.map(E).join(', ')}</p><input id="m_n" placeholder="New method"> <button onclick="addM()">Add</button></div>
+<div class="c"><h3>3. Import pupils</h3><p>CSV with three columns: admission_no, full_name, class_name. Importing again updates names and classes.</p><input type="file" id="f_c" accept=".csv,.txt" onchange="readF(this)"><br><textarea id="csv" rows="4" style="width:100%" placeholder="Or paste rows here"></textarea><button onclick="imp()">Import</button> <span>${D.pupils.length} pupils stored</span></div>
+<div class="c"><h3>4. Fee structure</h3><select id="f_t" onchange="fl()">${terms(D.cur)}</select><div id="fr"></div></div>`;
+const sd=(p,d,m)=>setDoc(doc(db,p[0],p[1]),d,m?{merge:true}:undefined).catch(e=>msg('Could not save: '+e.code,'er'));
+function addTerm(){const l=$('t_l').value.trim();if(!l)return;const id=Date.now().toString(36);sd(['terms',id],{label:l});if(!D.cur)mkCur(id);msg('Term added.')}
+function mkCur(id){sd(['settings','main'],{cur:id,methods:D.methods},1)}
+function addM(){const m=$('m_n').value.trim();if(m&&!D.methods.includes(m))sd(['settings','main'],{methods:[...D.methods,m]},1)}
+function readF(i){const r=new FileReader();r.onload=()=>$('csv').value=r.result;if(i.files[0])r.readAsText(i.files[0])}
+async function imp(){const rows=[];$('csv').value.split(/\r?\n/).forEach(l=>{const c=l.split(',').map(x=>x.trim().replace(/^"|"$/g,''));if(c.length>2&&c[0]&&c[1]&&c[2]&&c[0].toLowerCase()!='admission_no')rows.push(c)});
+ try{let b=writeBatch(db),n=0;for(const[a,nm,c]of rows){const ex=D.pupils.find(p=>p.adm==a);b.set(doc(db,'pupils',encodeURIComponent(a)),ex?{adm:a,name:nm,cls:c}:{adm:a,name:nm,cls:c,on:1},{merge:true});if(++n%400==0){await b.commit();b=writeBatch(db)}}
+ await b.commit();msg(n+' pupil record(s) imported or updated.')}catch(e){msg('Import failed: '+e.code,'er')}}
+function fl(){const t=$('f_t').value;if(!t)return;$('fr').innerHTML=classes().map(c=>`<label>${E(c)}</label><input type="number" min="0" class="fi" data-c="${E(c)}" value="${(D.fees[t]||{})[c]??''}">`).join('')+'<p><button onclick="saveFees()">Save fees</button></p>'}
+function saveFees(){const t=$('f_t').value,am={};document.querySelectorAll('.fi').forEach(i=>{if(i.value!=='')am[i.dataset.c]=parseInt(i.value)});sd(['fees',t],{amounts:am});msg('Fee structure saved.')}
+function go(t){tab=t;const T=[['dash','Dashboard',I.d],['pay','Pay',I.p],['pupils','Pupils',I.u],['bal','Balances',I.b]],X=[['rep','Reports'],['search','Search'],['setup','Setup']],PT={dash:'Dashboard',pay:'Record payment',pupils:'Pupils',bal:'Balances',rep:'Reports',search:'Search payments',setup:'Setup',more:'More'},on=k=>k==tab?'on':'';
+ $('nav').innerHTML=[...T,...X].map(a=>`<button class="${on(a[0])}" onclick="nav('${a[0]}')">${a[1]}</button>`).join('')+'<button onclick="out()">Log out</button>';
+ $('bn').innerHTML=T.map(a=>`<button class="${on(a[0])}" onclick="nav('${a[0]}')">${a[2]}<span>${a[1]}</span></button>`).join('')+`<button class="${['more','rep','search','setup'].includes(tab)?'on':''}" onclick="nav('more')">${I.m}<span>More</span></button>`;
+ $('ct').textContent=D.cur?TL(D.cur):'No term set';$('pt').textContent=PT[t]||'';$('app').innerHTML=V[t]();({pupils:()=>sel==null&&pl(),bal:bl,rep:rl,search:sl,setup:fl})[t]?.()}
+const nav=t=>{msg('');sel=null;go(t)},selP=i=>{sel=i;go('pupils')},out=()=>signOut(auth),login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('lm').textContent='Login failed: '+e.code);
+Object.assign(window,{pf,pk,theme,nav,go,selP,savePay,addPupil,pl,voidP,bl,rl,sl,addTerm,mkCur,addM,readF,imp,fl,saveFees,out,login});
+</script></body></html>
